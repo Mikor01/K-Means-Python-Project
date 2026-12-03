@@ -5,8 +5,8 @@ from sklearn.datasets import load_iris
 from sklearn.cluster import KMeans
 from sklearn.metrics import adjusted_rand_score
 
-from MyKMeansClass import MyKMeans
-
+from MyKMeansPlusPlusClass import MyKMeans
+#from MyKMeansClass import MyKMeans
 
 def benchmark_fit(model_factory, X, warmup=2, runs=20):
     for _ in range(warmup):
@@ -32,14 +32,14 @@ RUNS = 20
 
 # Trenowanie i pomiar obu modeli na wszystkich 4 cechach
 my_time, my_model = benchmark_fit(
-    lambda: MyKMeans(n_clusters=n_clusters, max_iter=300, tol=1e-4, random_state=30),
+    lambda: MyKMeans(n_clusters=n_clusters, max_iter=300, tol=1e-4, random_state=70),
     X,
     warmup=WARMUP,
     runs=RUNS
 )
 
 sk_time, sk_model = benchmark_fit(
-    lambda: KMeans(n_clusters=n_clusters, max_iter=300, tol=1e-4, random_state=30),
+    lambda: KMeans(n_clusters=n_clusters, max_iter=300, tol=1e-4, random_state=70),
     X,
     warmup=WARMUP,
     runs=RUNS

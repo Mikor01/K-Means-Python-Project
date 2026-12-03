@@ -69,3 +69,5 @@ class MyKMeans:
 
     def fit_predict(self, X):
         return self.fit(X).predict(X)
+
+        #mnist - zbiór
