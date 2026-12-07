@@ -5,8 +5,8 @@ from sklearn.datasets import load_iris
 from sklearn.cluster import KMeans
 from sklearn.metrics import adjusted_rand_score
 
-from MyKMeansPlusPlusClass import MyKMeans
-#from MyKMeansClass import MyKMeans
+#from MyKMeansPlusPlusClass import MyKMeans
+from MyKMeansClass import MyKMeans
 
 def benchmark_fit(model_factory, X, warmup=2, runs=20):
     for _ in range(warmup):
